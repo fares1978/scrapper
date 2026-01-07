@@ -1,4 +1,4 @@
-module vmscrapper
+module github.com/fares1978/vmscrapper
 
 go 1.25.1
 

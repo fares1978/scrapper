@@ -1,0 +1,25 @@
+package main
+
+import (
+	"fmt"
+
+	"github.com/fares1978/vmscrapper/honeyscrapper"
+)
+
+func main() {
+
+	client, err := honeyscrapper.Login("test@gmail.com", "testsecrt")
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	// Example product URL
+	searchURL := "https://the-product"
+	data, err := honeyscrapper.GetProductData(searchURL, client)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Printf("%+v\n", data)
+
+}
