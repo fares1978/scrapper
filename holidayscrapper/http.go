@@ -8,7 +8,6 @@ import (
 	"github.com/go-resty/resty/v2"
 )
 
-// TODO: move later to the microservice itself
 // func GetHolidayProducts(customerID, password string, restyClient *resty.Client) ([]Product, error) {
 // 	apiURL := fmt.Sprintf("https://www.holidayproducts.com/cfapi/webservices/Stock-Levels.cfm?UN=%s&Pass=%s", customerID, password)
 
