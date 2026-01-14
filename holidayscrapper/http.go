@@ -8,27 +8,28 @@ import (
 	"github.com/go-resty/resty/v2"
 )
 
-func GetHolidayProducts(customerID, password string, restyClient *resty.Client) ([]Product, error) {
-	apiURL := fmt.Sprintf("https://www.holidayproducts.com/cfapi/webservices/Stock-Levels.cfm?UN=%s&Pass=%s", customerID, password)
+// TODO: move later to the microservice itself
+// func GetHolidayProducts(customerID, password string, restyClient *resty.Client) ([]Product, error) {
+// 	apiURL := fmt.Sprintf("https://www.holidayproducts.com/cfapi/webservices/Stock-Levels.cfm?UN=%s&Pass=%s", customerID, password)
 
-	resp, err := restyClient.R().
-		SetHeader("Accept", "application/xml").
-		Get(apiURL)
+// 	resp, err := restyClient.R().
+// 		SetHeader("Accept", "application/xml").
+// 		Get(apiURL)
 
-	if err != nil {
-		return nil, fmt.Errorf("request failed: %w", err)
-	}
+// 	if err != nil {
+// 		return nil, fmt.Errorf("request failed: %w", err)
+// 	}
 
-	if resp.StatusCode() != 200 {
-		return nil, fmt.Errorf("HTTP %d: %s", resp.StatusCode(), resp.Status())
-	}
-	var result Result
-	restyClient.R().SetResult(&result).Get(apiURL)
+// 	if resp.StatusCode() != 200 {
+// 		return nil, fmt.Errorf("HTTP %d: %s", resp.StatusCode(), resp.Status())
+// 	}
+// 	var result Result
+// 	restyClient.R().SetResult(&result).Get(apiURL)
 
-	return result.Products, nil
-}
+// 	return result.Products, nil
+// }
 
-func FetchProductImagesAndWeight(customerID, password, upc string, holidayClient *resty.Client) ([]ProductImage, error) {
+func FetchProductImages(customerID, password, upc string, holidayClient *resty.Client) ([]ProductImage, error) {
 	// === Step 1: Login ===
 	loginURL := "https://www.holidayproducts.com/index.cfm"
 	payload := fmt.Sprintf("GoingTo=/index.cfm?&LoginUsername=%s&LoginPassword=%s", customerID, password)
