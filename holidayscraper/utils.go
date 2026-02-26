@@ -1,4 +1,4 @@
-package holidayscrapper
+package holidayscraper
 
 import (
 	"fmt"

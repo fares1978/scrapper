@@ -1,4 +1,4 @@
-package holidayscrapper
+package holidayscraper
 
 import (
 	"fmt"
@@ -8,12 +8,12 @@ import (
 	"github.com/go-resty/resty/v2"
 )
 
-func FetchProductImages(customerID, password, upc string, holidayClient *resty.Client) ([]ProductImage, error) {
+func FetchProductImages(customerID, password, upc string, httpClient *resty.Client) ([]ProductImage, error) {
 	// === Step 1: Login ===
 	loginURL := "https://www.holidayproducts.com/index.cfm"
 	payload := fmt.Sprintf("GoingTo=/index.cfm?&LoginUsername=%s&LoginPassword=%s", customerID, password)
 
-	loginResp, err := holidayClient.R().
+	loginResp, err := httpClient.R().
 		SetHeader("Content-Type", "application/x-www-form-urlencoded").
 		SetBody(payload).
 		Post(loginURL)
@@ -27,7 +27,7 @@ func FetchProductImages(customerID, password, upc string, holidayClient *resty.C
 	// === Step 2: Search by UPC ===
 	surl := "https://www.holidayproducts.com/products-display.cfm?SearchTerms=%s"
 	searchURL := fmt.Sprintf(surl, upc)
-	searchResp, err := holidayClient.R().Get(searchURL)
+	searchResp, err := httpClient.R().Get(searchURL)
 	if err != nil {
 		return nil, fmt.Errorf("search failed: %w", err)
 	}
@@ -44,7 +44,7 @@ func FetchProductImages(customerID, password, upc string, holidayClient *resty.C
 	// === Step 4: Fetch product details ===
 	detailsUrl := "https://www.holidayproducts.com/product-detail.cfm?PID=%s"
 	productDetailsURL := fmt.Sprintf(detailsUrl, pid)
-	detailsResp, err := holidayClient.R().Get(productDetailsURL)
+	detailsResp, err := httpClient.R().Get(productDetailsURL)
 	if err != nil {
 		return nil, fmt.Errorf("failed to fetch product details: %w", err)
 	}

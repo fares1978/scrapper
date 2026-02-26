@@ -1,1 +1,3 @@
-main.go
+main*
+.env
+*.log

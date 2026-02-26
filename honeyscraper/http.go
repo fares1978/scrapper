@@ -1,4 +1,4 @@
-package honeyscrapper
+package honeyscraper
 
 import (
 	"bytes"

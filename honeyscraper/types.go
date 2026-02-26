@@ -1,4 +1,4 @@
-package honeyscrapper
+package honeyscraper
 
 type ProductInfo struct {
 	Title        string
