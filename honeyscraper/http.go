@@ -89,10 +89,17 @@ func GetProductData(searchURL string, client *resty.Client) (*ProductInfo, error
 		weight = 0
 	}
 	// stock
-	stock, err := parseStock(nextValue(productDoc.Find(`.label:contains("Stock:")`)))
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse stock: %w", err)
+	var stock int
+	stockStr := nextValue(productDoc.Find(`.label:contains("Stock:")`))
+	if strings.Contains(strings.ToLower(stockStr), "out") {
+		stock = 0
+	} else {
+		stock, err = parseStock(stockStr)
+		if err != nil {
+			return nil, fmt.Errorf("failed to parse stock: %w", err)
+		}
 	}
+
 	// manufacturer => vendor
 	manufacturer := nextValue(productDoc.Find(`.label:contains("Manufacturer:")`))
 	// upc
